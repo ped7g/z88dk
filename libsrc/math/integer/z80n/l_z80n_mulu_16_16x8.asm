@@ -18,19 +18,18 @@ l_z80n_mulu_16_16x8:
    ;
    ; uses  : af, de, hl
 
-   ld h,e                      ; h = yl
-   ld e,l                      ; e = x
+   ld h,d                      ; h = yh
+   ld d,l                      ; d = x
 
-   mul de                      ; x * yh
-   ex de,hl
    mul de                      ; x * yl
+   ex de,hl
+   mul de                      ; x * yh
 
-   ld a,l                      ; cross product lsb
-   add a,d                     ; add to msb final
-   ld h,a
-   ld l,e                      ; hl = final
+   ld a,e                      ; cross product lsb
+   add a,h                     ; add to msb final
+   ld h,a                      ; hl = final
 
-   ; 44 cycles, 11 bytes
+   ; 40 cycles, 10 bytes
 
    xor a
    ret

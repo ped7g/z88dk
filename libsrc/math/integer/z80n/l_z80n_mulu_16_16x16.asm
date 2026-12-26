@@ -1,5 +1,6 @@
 ; 2017 dom / feilipu
 ; 2017 aralbrec - slightly faster
+; 2026 ped7g - 15T faster
 
 SECTION code_clib
 SECTION code_math
@@ -16,26 +17,24 @@ l_z80n_mulu_16_16x16:
    ; exit  : hl = 16-bit product
    ;         carry reset
    ;
-   ; uses  : af, bc, de, hl
+   ; uses  : af, c, de, hl
 
-   ld a,d                      ; a = xh
-   ld d,h                      ; d = yh
-   ld h,a                      ; h = xh
    ld c,e                      ; c = xl
-   ld b,l                      ; b = yl
-   mul de                      ; yh * yl
-   ex de,hl
+   ld e,l                      ; e = yl
    mul de                      ; xh * yl
-   add hl,de                   ; add cross products
-   ld e,c
-   ld d,b
-   mul de                      ; yl * xl
-   ld a,l                      ; cross products lsb
-   add a,d                     ; add to msb final
+   ld a,e                      ; first part of r:8:15
+   ld e,c                      ; e = xl
+   ld d,h                      ; d = yh
+   mul de                      ; yh * xl
+   add a,e                     ; second part of r:8:15
+   ld e,c                      ; e = xl
+   ld d,l                      ; d = yl
+   mul de                      ; yl * xl (e = r:0:7)
+   add a,d                     ; last part of r:8:15
    ld h,a
    ld l,e                      ; hl = final
 
-   ; 83 cycles, 19 bytes
+   ; 68 cycles, 17 bytes
 
    xor a
    ret

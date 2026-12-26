@@ -17,18 +17,17 @@ l_z80n_mulu_24_16x8:
     ;
     ; uses  : af, de, hl
 
-    ld d,h                      ; xh
-    ld h,e                      ; yl
+    ld d,l                      ; xl
+    ld l,e                      ; yl
 
-    mul de                      ; xh*yl
+    mul de                      ; xl*yl
     ex de,hl
-    mul de                      ; yl*xl, hl = xh*yl
+    mul de                      ; xh*yl, hl = xl*yl
 
-    ld  a,d                     ; sum products
-    add a,l
-    ld  d,a
-    ex de,hl
+    ld a,e                      ; sum products
+    add a,h
+    ld h,a
 
-    ld  a,d
+    ld a,d
     adc a,0
     ret
